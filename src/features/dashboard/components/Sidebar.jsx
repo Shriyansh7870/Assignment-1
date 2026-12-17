@@ -2,6 +2,7 @@ import { ChevronRight, ChevronsUpDown } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Avatar, Icon } from '../../../components/dashboard/index.js'
 import { ROUTES, dashPath } from '../../../constants/routes.js'
+import { useProfile } from '../../../hooks/useProfile.js'
 import { cn } from '../../../utils/cn.js'
 import { useDashboard } from '../dashboard-context.js'
 import { NAV } from '../data/mockData.js'
@@ -17,6 +18,7 @@ const NavLabel = ({ children }) => (
 export default function Sidebar() {
   const { pathname } = useLocation()
   const { requestNavigate } = useDashboard()
+  const { name, userId, username, initials } = useProfile()
   const current = pathname.split('/')[2] ?? ''
   const activeId = BOOKING_SECTION.includes(current) ? 'bookings' : current
 
@@ -32,8 +34,8 @@ export default function Sidebar() {
         to={ROUTES.WEBSITE}
         className="flex items-center gap-2 rounded-dash-sm border border-dash-line bg-white p-2 text-xs max-[760px]:hidden"
       >
-        <Avatar>AK</Avatar>
-        <span className="flex-1">creators.app/aanya</span>
+        <Avatar>{initials}</Avatar>
+        <span className="min-w-0 flex-1 truncate">creators.app/{username}</span>
         <Icon as={ChevronRight} />
       </Link>
 
@@ -73,11 +75,11 @@ export default function Sidebar() {
       ))}
 
       <div className="mt-auto flex items-center gap-2 rounded-dash-sm border border-dash-line bg-white p-2 text-xs max-[760px]:hidden">
-        <Avatar>KD</Avatar>
+        <Avatar>{initials}</Avatar>
         <div className="min-w-0 flex-1">
-          Karina Dang
+          <span className="block truncate">{name}</span>
           <small className="block max-w-[130px] truncate text-[10px] text-dash-muted">
-            karinadang.design@gmail.com
+            {userId}
           </small>
         </div>
         <Icon as={ChevronsUpDown} />

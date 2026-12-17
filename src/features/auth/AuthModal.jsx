@@ -41,6 +41,7 @@ export default function AuthModal({ initialStep = STEPS.SIGNIN_EMAIL, initialDat
 
   const finish = () => {
     login({
+      userId: data.email || data.phone,
       email: data.email,
       phone: data.phone,
       ...data.profile,

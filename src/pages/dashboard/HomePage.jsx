@@ -2,6 +2,7 @@ import { TrendingUp } from 'lucide-react'
 import { DashButton, DashCard, PageHead } from '../../components/dashboard/index.js'
 import { ROUTES } from '../../constants/routes.js'
 import { useDashboard } from '../../features/dashboard/dashboard-context.js'
+import { useProfile } from '../../hooks/useProfile.js'
 import { HOME_STATS, RECENT_ACTIVITY, WEEKLY_EARNINGS } from '../../features/dashboard/data/mockData.js'
 
 const MAX = Math.max(...WEEKLY_EARNINGS.map(([, v]) => v))
@@ -23,10 +24,11 @@ const Row = ({ title, detail, aside }) => (
 /** Dashboard home (background for C51 / C51b notifications). */
 export default function HomePage() {
   const { upcoming, requests, requestNavigate } = useDashboard()
+  const { firstName } = useProfile()
 
   return (
     <>
-      <PageHead title="Good afternoon, Aanya" subtitle="Here's what's happening with your page today." />
+      <PageHead title={`Good afternoon, ${firstName}`} subtitle="Here's what's happening with your page today." />
 
       <div className="grid grid-cols-4 gap-3 max-[760px]:grid-cols-2">
         {HOME_STATS.map((s) => (
