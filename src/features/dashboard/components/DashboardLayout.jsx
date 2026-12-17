@@ -26,8 +26,9 @@ export default function DashboardLayout() {
   const page = pathname.split('/')[2]
   const onBookings = pathname === ROUTES.BOOKINGS
 
-  const leave = (to) => {
+  const leave = ({ to, onLeave }) => {
     setLeavePrompt(null)
+    onLeave?.()
     navigate(to)
   }
 
@@ -51,12 +52,12 @@ export default function DashboardLayout() {
           onStay={() => setLeavePrompt(null)}
           onDiscard={() => {
             discardAvailability()
-            leave(leavePrompt.to)
+            leave(leavePrompt)
           }}
           onSave={() => {
-            const { to } = leavePrompt
+            const prompt = leavePrompt
             setLeavePrompt(null)
-            saveAvailability(() => navigate(to))
+            saveAvailability(() => leave(prompt))
           }}
         />
       )}

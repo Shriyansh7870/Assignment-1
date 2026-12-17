@@ -124,11 +124,12 @@ export function DashboardProvider({ children }) {
 
   /** Navigate, but ask first when leaving Availability with unsaved changes (C41). */
   const requestNavigate = useCallback(
-    (to) => {
+    (to, onLeave) => {
       if (pathname === ROUTES.AVAILABILITY && to !== ROUTES.AVAILABILITY && isDirty) {
-        setLeavePrompt({ to })
+        setLeavePrompt({ to, onLeave })
         return
       }
+      onLeave?.()
       navigate(to)
     },
     [pathname, isDirty, navigate],
